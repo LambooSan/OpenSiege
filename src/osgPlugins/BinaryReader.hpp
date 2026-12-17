@@ -7,6 +7,7 @@
 #include <osg/Quat>
 #include <cstring>
 #include <string>
+#include <cstdint>
 
 namespace ehb
 {

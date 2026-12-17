@@ -1,0 +1,151 @@
+[settings]
+    arch=x86_64
+    build_type=Release
+    compiler=gcc
+    compiler.libcxx=libstdc++11
+    compiler.version=14
+    os=Linux
+
+[requires]
+    openscenegraph/3.Y.Z
+    re2c/2.Y.Z
+    spdlog/1.Y.Z
+
+[options]
+
+
+[full_settings]
+    arch=x86_64
+    build_type=Release
+    compiler=gcc
+    compiler.libcxx=libstdc++11
+    compiler.version=14
+    os=Linux
+
+[full_requires]
+    brotli/1.1.0:663e4ee63b10b6e60d9eb30b6c4687dceedd88af
+    bzip2/1.0.8:dd8667ed0fe7b6b84b3b19b8a47890cfea44e9a4
+    expat/2.6.3:7e177222f89e22a78708ef8970326090891ebaef
+    fmt/7.1.3:a6c5d4feaa99dd9b430da338ac1c0aa309865278
+    fontconfig/2.14.2:8dd0607e7cf309e83ebae9bb3acf16d42c673488
+    freetype/2.13.2:b56d4689cd271215da091c010c21a107750bc7d2
+    giflib/6.1.3:22bb6cda6de2c3a72ace60008503af0266e0db00
+    jbig/20160605:d602d492d75c1d60ec805e3a5393b27f7547454d
+    libdeflate/1.19:f1d034fd5822e6c07e87b6e8e39bd77348a619ba
+    libjpeg/9e:f1d034fd5822e6c07e87b6e8e39bd77348a619ba
+    libpng/1.6.40:862cf4ffed97736adec2eac3495efa5cd7cd2e2a
+    libtiff/4.6.0:28809a464c361b2d63690506bc7e54313edce38f
+    libwebp/1.3.2:1fc93e8067802b315fb9a103e2e53e5930e1cee6
+    opengl/system:5ab84d6acfe1f23c4fae0ab88f26e3a396351ac9
+    openscenegraph/3.6.5:fca43ee2d7ccd4526e960bdf40efd073e8613689
+    re2c/2.0.3:24647d9fe8ec489125dfbae4b3ebefaf7581674c
+    spdlog/1.8.5:b3db6aac397f594c46368df5b17e1df8fbf04c18
+    xorg/system:5ab84d6acfe1f23c4fae0ab88f26e3a396351ac9
+    xz_utils/5.4.5:f1d034fd5822e6c07e87b6e8e39bd77348a619ba
+    zlib/1.3.1:f1d034fd5822e6c07e87b6e8e39bd77348a619ba
+    zstd/1.5.5:d32f66d1bcdcb0604280c1f39481b1a9c5a90bbd
+
+[full_options]
+    brotli:enable_debug=False
+    brotli:enable_log=False
+    brotli:enable_portable=False
+    brotli:enable_rbit=True
+    brotli:endianness=None
+    brotli:fPIC=True
+    brotli:shared=False
+    brotli:target_bits=None
+    bzip2:build_executable=True
+    bzip2:fPIC=True
+    bzip2:shared=False
+    expat:char_type=char
+    expat:fPIC=True
+    expat:large_size=False
+    expat:shared=False
+    fmt:fPIC=True
+    fmt:header_only=False
+    fmt:shared=False
+    fmt:with_fmt_alias=False
+    fmt:with_os_api=True
+    fontconfig:fPIC=True
+    fontconfig:shared=False
+    freetype:fPIC=True
+    freetype:shared=False
+    freetype:subpixel=False
+    freetype:with_brotli=True
+    freetype:with_bzip2=True
+    freetype:with_png=True
+    freetype:with_zlib=True
+    giflib:fPIC=True
+    giflib:shared=False
+    jbig:build_executables=True
+    jbig:fPIC=True
+    jbig:shared=False
+    libdeflate:fPIC=True
+    libdeflate:shared=False
+    libjpeg:fPIC=True
+    libjpeg:shared=False
+    libpng:api_prefix=
+    libpng:fPIC=True
+    libpng:shared=False
+    libpng:sse=True
+    libtiff:cxx=True
+    libtiff:fPIC=True
+    libtiff:jbig=True
+    libtiff:jpeg=libjpeg
+    libtiff:libdeflate=True
+    libtiff:lzma=True
+    libtiff:shared=False
+    libtiff:webp=True
+    libtiff:zlib=True
+    libtiff:zstd=True
+    libwebp:fPIC=True
+    libwebp:near_lossless=True
+    libwebp:shared=False
+    libwebp:swap_16bit_csp=False
+    libwebp:with_simd=True
+    openscenegraph:build_applications=False
+    openscenegraph:enable_deprecated_api=False
+    openscenegraph:enable_deprecated_serializers=False
+    openscenegraph:enable_envvar_support=True
+    openscenegraph:enable_notify=True
+    openscenegraph:enable_readfile=True
+    openscenegraph:enable_ref_ptr_implicit_output_conversion=True
+    openscenegraph:enable_ref_ptr_safe_dereference=True
+    openscenegraph:enable_windowing_system=True
+    openscenegraph:opengl_profile=gl2
+    openscenegraph:shared=True
+    openscenegraph:use_fontconfig=True
+    openscenegraph:with_asio=False
+    openscenegraph:with_curl=False
+    openscenegraph:with_dcmtk=False
+    openscenegraph:with_freetype=True
+    openscenegraph:with_gdal=False
+    openscenegraph:with_gif=True
+    openscenegraph:with_gta=False
+    openscenegraph:with_jasper=False
+    openscenegraph:with_jpeg=libjpeg
+    openscenegraph:with_openexr=False
+    openscenegraph:with_png=True
+    openscenegraph:with_tiff=True
+    openscenegraph:with_zlib=True
+    spdlog:fPIC=True
+    spdlog:header_only=False
+    spdlog:no_exceptions=False
+    spdlog:shared=False
+    spdlog:wchar_filenames=False
+    spdlog:wchar_support=False
+    xz_utils:fPIC=True
+    xz_utils:shared=False
+    zlib:fPIC=True
+    zlib:shared=False
+    zstd:build_programs=True
+    zstd:fPIC=True
+    zstd:shared=False
+    zstd:threading=True
+
+[recipe_hash]
+
+
+[env]
+    CMAKE_POLICY_VERSION_MINIMUM=3.5
+    CONAN_CMAKE_POLICY_VERSION_MINIMUM=3.5

@@ -9,8 +9,6 @@ class OpenSiegeConan(ConanFile):
     def configure(self):
         if self.settings.os == "Windows":
             self.requires("winflexbison/2.5.24")
-        if self.settings.os == "Linux":
-            self.requires("bison/3.7.1")
     
     def imports(self):
         self.copy("*.dll", dst="bin", src="bin")

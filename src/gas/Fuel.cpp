@@ -24,6 +24,7 @@
 #include <fstream>
 #include <sstream>
 #include <cctype>
+#include <cstdint>
 #include "FuelParser.hpp"
 #include "FuelScanner.hpp"
 
