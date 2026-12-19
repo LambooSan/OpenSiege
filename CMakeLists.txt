@@ -26,7 +26,7 @@ endif()
 
 if (UNIX)
     find_package(PkgConfig)
-    pkg_check_modules(XDGBASEDIR REQUIRED libxdg-basedir)
+    pkg_check_modules(XDGBASEDIR libxdg-basedir)
     find_package(Threads REQUIRED)
 endif(UNIX)
 
@@ -119,6 +119,7 @@ set(SIEGE_SOURCES
     "src/console/Console.cpp"
 
     "src/StringTool.cpp"
+    "src/render/BgfxBackend.cpp"
     "${CMAKE_BINARY_DIR}/Platform.cpp"
     "src/Game.cpp"
     "src/main.cpp"
@@ -157,11 +158,19 @@ if(MSVC)
 endif()
 
 if(DISABLE_MSVC_DEBUG_ITERATOR)
-    target_include_directories(OpenSiege PUBLIC src ${OPENSCENEGRAPH_INCLUDE_DIRS} ${EXTERN_INCLUDE_PATHS} ${CMAKE_CURRENT_BINARY_DIR}/fuel)
+    target_include_directories(OpenSiege PUBLIC src ${OPENSCENEGRAPH_INCLUDE_DIRS} ${EXTERN_INCLUDE_PATHS} ${XDGBASEDIR_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/fuel)
     target_link_libraries(OpenSiege PRIVATE ${OPENSCENEGRAPH_LIBRARIES} Threads::Threads "$<$<CXX_COMPILER_ID:GNU>:stdc++fs;${XDGBASEDIR_LIBRARIES}>" spdlog::spdlog)
+
+    if(UNIX AND NOT XDGBASEDIR_FOUND)
+        target_compile_definitions(OpenSiege PRIVATE OPENSIEGE_USE_XDG_ENV_FALLBACK=1)
+    endif()
 else()
-    target_include_directories(OpenSiege PUBLIC src ${EXTERN_INCLUDE_PATHS} ${CMAKE_CURRENT_BINARY_DIR}/fuel)
-    target_link_libraries(OpenSiege PRIVATE CONAN_PKG::openscenegraph CONAN_PKG::spdlog "$<$<BOOL:${UNIX}>:${XDGBASEDIR_LIBRARIES}>" Threads::Threads)
+    target_include_directories(OpenSiege PUBLIC src ${EXTERN_INCLUDE_PATHS} ${XDGBASEDIR_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/fuel)
+    target_link_libraries(OpenSiege PRIVATE CONAN_PKG::openscenegraph CONAN_PKG::spdlog CONAN_PKG::bgfx "$<$<BOOL:${UNIX}>:${XDGBASEDIR_LIBRARIES}>" Threads::Threads)
+
+    if(NOT XDGBASEDIR_FOUND)
+        target_compile_definitions(OpenSiege PRIVATE OPENSIEGE_USE_XDG_ENV_FALLBACK=1)
+    endif()
 endif()
 
 install(TARGETS OpenSiege RUNTIME DESTINATION bin)

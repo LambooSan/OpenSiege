@@ -17,6 +17,7 @@ namespace ehb
             if (args.read("--intro", value)) config.setBool("intro", value);
             if (args.read("--sound", value)) config.setBool("sound", value);
             if (args.read("--textures", value)) config.setBool("drawtextures", value);
+            if (args.read("--bgfx", value)) config.setBool("bgfx", value);
         }
         { // parse all float values from the command line
         }
@@ -27,6 +28,8 @@ namespace ehb
             if (args.read("--height", value)) config.setInt("height", value);
             if (args.read("--maxfps", value)) config.setInt("maxfps", value);
             if (args.read("--width", value)) config.setInt("width", value);
+            if (args.read("--x", value)) config.setInt("x", value);
+            if (args.read("--y", value)) config.setInt("y", value);
         }
         { // parse all string values from the command line
             std::string value;
@@ -38,6 +41,7 @@ namespace ehb
             if (args.read("--res_paths", value)) config.setString("res_paths", value);
 
             if (args.read("--state", value)) config.setString("state", value);
+            if (args.read("--bgfx-renderer", value)) config.setString("bgfx-renderer", value);
         }
     }
 }

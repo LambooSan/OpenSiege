@@ -12,12 +12,43 @@
 #include "GodDI.hpp"
 
 #include "console/Console.hpp"
+#include "render/BgfxBackend.hpp"
 
+#include <osgGA/GUIActionAdapter>
 #include <osgGA/GUIEventHandler>
 #include <osgViewer/Viewer>
 
+#include <vector>
+
+namespace osgGA
+{
+    class GUIEventAdapter;
+}
+
 namespace ehb
 {
+    //! Adapts a manually pumped osg event to the GUIActionAdapter the osg viewer would normally pass.
+    class BgfxEventAdapter final : public osg::Referenced, public osgGA::GUIActionAdapter
+    {
+    public:
+
+        BgfxEventAdapter(osgViewer::Viewer& viewer) : mViewer(viewer) { }
+
+        virtual ~BgfxEventAdapter() = default;
+
+        virtual osg::View* asView() override { return mViewer.asView(); }
+
+        virtual void requestRedraw() override { }
+
+        virtual void requestContinuousUpdate(bool /*needed*/ = true) override { }
+
+        virtual void requestWarpPointer(float /*x*/, float /*y*/) override { }
+
+    private:
+
+        osgViewer::Viewer& mViewer;
+    };
+
     // TODO: do not inherit from osgGA::GUIEventHandler but instead create a separate class just for this
     class IConfig;
     class Game final : public IGameStateProvider, public osgGA::GUIEventHandler
@@ -53,6 +84,22 @@ namespace ehb
         Shell shell;
 
         osgViewer::Viewer viewer;
+
+        BgfxBackend bgfxBackend;
+
+        bool mBgfxEnabled = false;
+        bool mBgfxQuit = false;
+
+        //! pbuffer graphics context osg renders into while bgfx owns the window
+        osg::ref_ptr<osg::GraphicsContext> mBgfxGraphicsContext;
+
+        std::vector<uint8_t> mFrameBuffer;
+        int mOffscreenWidth = 0;
+        int mOffscreenHeight = 0;
+
+        osg::ref_ptr<osgGA::GUIEventAdapter> mEventAdapter;
+
+        osg::ref_ptr<BgfxEventAdapter> mEventAdapterProxy;
 
         osg::ref_ptr<osg::Group> scene3d;
         osg::ref_ptr<osg::Group> scene2d;

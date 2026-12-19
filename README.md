@@ -39,7 +39,13 @@ If you **do not** pass a state to OpenSiege you will get a purple viewport with 
 --state <GasTestState/SiegeNodeTestState/RegionTestState/UITestState/AspectMeshTestState>
 --width <int>
 --height <int>
+--x <int>
+--y <int>
+--bgfx <true/false>
+--bgfx-renderer <opengl/vulkan>
 ```
+
+The ```--bgfx``` option (Linux/X11 only) lets bgfx own the window while OpenSceneGraph renders off-screen into a pbuffer; the frame is read back and presented in the bgfx window. ```--bgfx-renderer``` selects the bgfx backend (```opengl``` by default, ```vulkan``` is also available). ```--x``` and ```--y``` position the bgfx window.
 
 #### Expected Test State Output
 
